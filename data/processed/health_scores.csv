@@ -1,0 +1,21 @@
+unit_id,last_cycle,predicted_rul,risk_level,true_rul,error,abs_error,health_score,health_label,recommendation,urgency_rank
+81,108,89.5,LOW,99,-9.5,9.5,71.6,Good,📊 MONITOR CLOSELY. Equipment is showing early degradation. Increase sensor monitoring frequency. ~89 cycles remaining.,19
+82,151,89.1,LOW,87,2.1,2.1,71.3,Good,📊 MONITOR CLOSELY. Equipment is showing early degradation. Increase sensor monitoring frequency. ~89 cycles remaining.,18
+83,158,42.6,HIGH,43,-0.4,0.4,34.1,Poor,🔧 URGENT MAINTENANCE NEEDED. Schedule inspection within 42 cycles. Do not defer.,4
+84,73,50.0,HIGH,49,1.0,1.0,40.0,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 50 cycles during a planned shutdown.,6
+85,203,58.5,MEDIUM,39,19.5,19.5,46.8,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 58 cycles during a planned shutdown.,11
+86,236,31.9,HIGH,50,-18.1,18.1,25.5,Poor,🔧 URGENT MAINTENANCE NEEDED. Schedule inspection within 31 cycles. Do not defer.,2
+87,195,53.4,MEDIUM,82,-28.6,28.6,42.7,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 53 cycles during a planned shutdown.,8
+88,153,74.8,MEDIUM,76,-1.2,1.2,59.8,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 74 cycles during a planned shutdown.,15
+89,158,52.6,MEDIUM,51,1.6,1.6,42.1,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 52 cycles during a planned shutdown.,7
+90,194,69.7,MEDIUM,77,-7.3,7.3,55.8,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 69 cycles during a planned shutdown.,14
+91,184,46.5,HIGH,55,-8.5,8.5,37.2,Poor,🔧 URGENT MAINTENANCE NEEDED. Schedule inspection within 46 cycles. Do not defer.,5
+92,74,63.9,MEDIUM,39,24.9,24.9,51.1,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 63 cycles during a planned shutdown.,12
+93,181,55.7,MEDIUM,100,-44.3,44.3,44.6,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 55 cycles during a planned shutdown.,9
+94,78,66.7,MEDIUM,28,38.7,38.7,53.4,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 66 cycles during a planned shutdown.,13
+95,126,80.5,LOW,52,28.5,28.5,64.4,Good,📊 MONITOR CLOSELY. Equipment is showing early degradation. Increase sensor monitoring frequency. ~80 cycles remaining.,16
+96,145,83.9,LOW,103,-19.1,19.1,67.1,Good,📊 MONITOR CLOSELY. Equipment is showing early degradation. Increase sensor monitoring frequency. ~83 cycles remaining.,17
+97,180,57.0,MEDIUM,66,-9.0,9.0,45.6,Fair,⚠️  PLAN MAINTENANCE. Consider scheduling maintenance in the next 57 cycles during a planned shutdown.,10
+98,99,102.1,LOW,73,29.1,29.1,81.7,Excellent,✅ NORMAL OPERATION. Equipment is healthy. Continue routine monitoring. ~102 cycles remaining.,20
+99,195,21.1,HIGH,43,-21.9,21.9,16.9,Critical,⛔ IMMEDIATE ACTION REQUIRED. Equipment predicted to fail within 21 cycles. Shut down and inspect now.,1
+100,103,41.2,HIGH,23,18.2,18.2,33.0,Poor,🔧 URGENT MAINTENANCE NEEDED. Schedule inspection within 41 cycles. Do not defer.,3

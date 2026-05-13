@@ -1,0 +1,27 @@
+# ============================================================
+# requirements.txt
+# All Python libraries needed for this project.
+# Install everything by running: pip install -r requirements.txt
+# ============================================================
+
+# --- Data Handling ---
+pandas==2.2.2          # Working with tables of data (like Excel in Python)
+numpy==1.26.4          # Fast math and number operations
+
+# --- Machine Learning ---
+scikit-learn==1.4.2    # Core ML library: models, scaling, evaluation
+xgboost==2.0.3         # Powerful gradient boosting model (great for tabular data)
+
+# --- Visualization ---
+matplotlib==3.8.4      # Basic charts and plots
+seaborn==0.13.2        # Prettier statistical charts
+plotly==5.22.0         # Interactive charts (used in dashboard)
+
+# --- Dashboard ---
+streamlit==1.35.0      # Turns Python scripts into web dashboards instantly
+
+# --- Model Saving ---
+joblib==1.4.2          # Save and load trained ML models to/from disk
+
+# --- Utilities ---
+tqdm==4.66.4           # Progress bars so you can see training progress
