@@ -20,8 +20,48 @@ import sys
 import numpy as np
 import pandas as pd
 import plotly.express as px
+import plotly.io as pio
+
+pio.templates.default = "plotly_white"
 import plotly.graph_objects as go
 import streamlit as st
+st.set_page_config(
+    page_title="Oil & Gas Predictive Maintenance",
+    page_icon="⚙️",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+st.markdown("""
+<style>
+.main {
+    background-color: #f5f7fb;
+}
+[data-testid="metric-container"] {
+    background-color: #ffffff;
+    border: 1px solid #e6e6e6;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.05);
+}
+
+[data-testid="metric-container"] label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+[data-testid="metric-container"] div {
+    color: #111;
+}
+            div[data-testid="stPlotlyChart"] {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e6e6e6;
+}
+</style>
+""", unsafe_allow_html=True)
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 # ─── Ensure imports work whether run from project root or dashboard/ ──────────
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -126,7 +166,7 @@ def render_sidebar(df: pd.DataFrame) -> tuple[str, list[str]]:
     Returns:
         (selected_risk_filter, selected_units)
     """
-    st.sidebar.title("⚙️ Filters")
+    st.sidebar.markdown("## ⚙️ Dashboard Filters")
     st.sidebar.markdown("---")
     
     # Risk level filter
@@ -197,7 +237,7 @@ def render_fleet_overview(df: pd.DataFrame) -> None:
         )
     with col4:
         st.markdown(
-            metric_card("Avg Health", f"{avg_health:.1f}/100",
+            metric_card("Avg Health", f"{avg_health:.1f}",
                         "fleet average", "#2ECC40"),
             unsafe_allow_html=True
         )
@@ -304,7 +344,7 @@ def render_equipment_table(df: pd.DataFrame, risk_filter: str) -> None:
     
     styled = (
         display_df.style
-        .applymap(color_health, subset=["Health Score"])
+        .map(color_health, subset=["Health Score"])
         .format({"Health Score": "{:.1f}", "Predicted RUL": "{:.0f}"})
     )
     
@@ -407,6 +447,7 @@ def render_unit_drilldown(df: pd.DataFrame,
                 "Select sensors to plot:",
                 options=sensor_cols,
                 default=sensor_cols[:3] if len(sensor_cols) >= 3 else sensor_cols,
+                key=f"sensors_{unit_id}"
             )
             
             if selected_sensors:
@@ -475,7 +516,18 @@ def render_rul_comparison(df: pd.DataFrame) -> None:
         height=400,
     )
     st.plotly_chart(fig, use_container_width=True)
+    # Model evaluation metrics
+    mae = mean_absolute_error(df["true_rul"], df["predicted_rul"])
+    rmse = mean_squared_error(df["true_rul"], df["predicted_rul"]) ** 0.5
+    r2 = r2_score(df["true_rul"], df["predicted_rul"])
 
+    st.subheader("Model Performance Metrics")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("MAE", f"{mae:.2f}")
+    col2.metric("RMSE", f"{rmse:.2f}")
+    col3.metric("R² Score", f"{r2:.2f}")
 
 # ==============================================================================
 # MAIN APP
@@ -493,7 +545,7 @@ def main():
         "**Real-time equipment health monitoring powered by XGBoost + NASA CMAPSS**  "
         "| Sensor-based failure prediction for compressors & turbines"
     )
-    st.markdown("---")
+    st.markdown("<br>", unsafe_allow_html=True)
     
     # ── Load data ─────────────────────────────────────────────────────────────
     health_df = load_health_data()
@@ -519,27 +571,37 @@ def main():
     # ── Main content ──────────────────────────────────────────────────────────
     render_fleet_overview(health_df)
     
-    st.markdown("---")
+    st.markdown("<br>", unsafe_allow_html=True)
     render_health_distribution(health_df)
     
-    st.markdown("---")
+    st.markdown("<br>", unsafe_allow_html=True)
     render_equipment_table(health_df, risk_filter)
     
-    st.markdown("---")
+    st.markdown("<br>", unsafe_allow_html=True)
     render_rul_comparison(health_df)
     
-    st.markdown("---")
+    st.markdown("<br>", unsafe_allow_html=True)
     render_unit_drilldown(health_df, test_df, selected_units)
     
     # ── Footer ────────────────────────────────────────────────────────────────
-    st.markdown("---")
+    st.markdown("<br>", unsafe_allow_html=True)
     st.markdown(
-        "<div style='text-align: center; color: #555; font-size: 0.8em;'>"
-        "Oil & Gas Predictive Maintenance System | "
-        "Built with Python · XGBoost · Streamlit · NASA CMAPSS"
-        "</div>",
-        unsafe_allow_html=True
-    )
+    """
+    <div style="
+        text-align: center;
+        padding: 20px;
+        margin-top: 30px;
+        color: #666;
+        font-size: 14px;
+        border-top: 1px solid #e6e6e6;
+    ">
+        <b>Oil & Gas Predictive Maintenance Dashboard</b><br>
+        Developed by Ubaidullahi Obadaki<br>
+        Powered by Python • XGBoost • Streamlit • NASA CMAPSS
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 
 if __name__ == "__main__":
